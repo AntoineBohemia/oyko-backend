@@ -1,0 +1,7 @@
+{
+  "type": "https://oyko.space/errors/unauthorized",
+  "title": "Unauthorized",
+  "status": 401,
+  "detail": "Authentication required",
+  "code": "AUTHENTICATION_REQUIRED"
+}

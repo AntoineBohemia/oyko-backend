@@ -1,0 +1,20 @@
+spring:
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: validate
+
+logging:
+  level:
+    com.oyko: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.orm.jdbc.bind: TRACE
+
+oyko:
+  jwt:
+    secret: dev-only-secret-do-not-use-in-production-must-be-at-least-64-characters-long-for-hmac-sha512
+  bank:
+    provider: bridge
+  bridge:
+    client-id: sandbox_id_ba72b9cbc9d840f38d24c4d290b63570
+    client-secret: sandbox_secret_WyCCcayczbGofBhVHKb0Kg61hilDD4fFhjsTKdBiU06aS2Zp4Ktlz7iFVUaQilfb

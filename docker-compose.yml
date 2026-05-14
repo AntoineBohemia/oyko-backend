@@ -1,0 +1,29 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: oyko-postgres
+    environment:
+      POSTGRES_DB: oyko
+      POSTGRES_USER: oyko
+      POSTGRES_PASSWORD: oyko
+    ports:
+      - "5433:5432"
+    volumes:
+      - oyko-pgdata:/var/lib/postgresql/data
+
+  app:
+    build: .
+    container_name: oyko-backend
+    depends_on:
+      - postgres
+    environment:
+      DATABASE_URL: jdbc:postgresql://postgres:5432/oyko
+      DATABASE_USER: oyko
+      DATABASE_PASSWORD: oyko
+      JWT_SECRET: dev-only-secret-do-not-use-in-production-must-be-at-least-64-characters-long-for-hmac-sha512
+      SPRING_PROFILES_ACTIVE: dev
+    ports:
+      - "8080:8080"
+
+volumes:
+  oyko-pgdata:

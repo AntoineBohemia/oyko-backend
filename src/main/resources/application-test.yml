@@ -1,0 +1,14 @@
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+
+oyko:
+  jwt:
+    secret: test-secret-that-is-at-least-64-characters-long-for-hmac-sha512-algorithm-validation
+  bank:
+    provider: mock
+  encryption:
+    key: dGVzdC1lbmNyeXB0aW9uLWtleS0zMi1ieXRlcyE=

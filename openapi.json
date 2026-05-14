@@ -1,0 +1,2759 @@
+{
+    "openapi": "3.1.0",
+    "info": {
+        "title": "Oyko API",
+        "description": "API de gestion de finances personnelles",
+        "version": "1.0.0"
+    },
+    "servers": [
+        {
+            "url": "http://localhost:8080",
+            "description": "Generated server url"
+        }
+    ],
+    "security": [
+        {
+            "bearerAuth": []
+        }
+    ],
+    "paths": {
+        "/api/v1/transactions/{id}": {
+            "put": {
+                "tags": [
+                    "transaction-resource"
+                ],
+                "summary": "Update transaction category",
+                "operationId": "updateTransaction",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UpdateTransactionRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TransactionResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "transaction-resource"
+                ],
+                "summary": "Soft delete a transaction",
+                "operationId": "deleteTransaction",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No Content"
+                    }
+                }
+            }
+        },
+        "/api/v1/recurring-charges/{id}": {
+            "put": {
+                "tags": [
+                    "recurring-charge-resource"
+                ],
+                "summary": "Update a recurring charge",
+                "operationId": "updateRecurringCharge",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UpdateRecurringChargeRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/RecurringChargeResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "recurring-charge-resource"
+                ],
+                "summary": "Delete a recurring charge",
+                "operationId": "deleteRecurringCharge",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No Content"
+                    }
+                }
+            }
+        },
+        "/api/v1/profile": {
+            "get": {
+                "tags": [
+                    "profile-resource"
+                ],
+                "summary": "Get full user profile",
+                "operationId": "getProfile",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProfileResponse"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Authentication required",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProfileResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "profile-resource"
+                ],
+                "summary": "Update user profile",
+                "operationId": "updateProfile",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UpdateProfileRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Profile updated",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProfileResponse"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Validation error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProfileResponse"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Authentication required",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProfileResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/liabilities/{id}": {
+            "put": {
+                "tags": [
+                    "liability-resource"
+                ],
+                "summary": "Update a liability",
+                "operationId": "updateLiability",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UpdateLiabilityRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/LiabilityResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "liability-resource"
+                ],
+                "summary": "Delete a liability",
+                "operationId": "deleteLiability",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No Content"
+                    }
+                }
+            }
+        },
+        "/api/v1/investments/{id}": {
+            "put": {
+                "tags": [
+                    "investment-resource"
+                ],
+                "summary": "Update an investment",
+                "operationId": "updateInvestment",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UpdateInvestmentRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/InvestmentResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "investment-resource"
+                ],
+                "summary": "Delete an investment",
+                "operationId": "deleteInvestment",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No Content"
+                    }
+                }
+            }
+        },
+        "/api/v1/categories/{id}": {
+            "put": {
+                "tags": [
+                    "category-resource"
+                ],
+                "summary": "Update a category",
+                "operationId": "updateCategory",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UpdateCategoryRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Category updated",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CategoryResponse"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "System category protected",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CategoryResponse"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Category not found",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CategoryResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "category-resource"
+                ],
+                "summary": "Delete a category",
+                "operationId": "deleteCategory",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Category deleted"
+                    },
+                    "403": {
+                        "description": "System category protected"
+                    },
+                    "404": {
+                        "description": "Category not found"
+                    }
+                }
+            }
+        },
+        "/api/v1/accounts/{id}": {
+            "put": {
+                "tags": [
+                    "account-resource"
+                ],
+                "summary": "Update an account",
+                "operationId": "updateAccount",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UpdateAccountRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Account updated",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AccountResponse"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Account not found",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AccountResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "account-resource"
+                ],
+                "summary": "Delete an account",
+                "operationId": "deleteAccount",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Account deleted"
+                    },
+                    "404": {
+                        "description": "Account not found"
+                    }
+                }
+            }
+        },
+        "/api/v1/transactions": {
+            "get": {
+                "tags": [
+                    "transaction-resource"
+                ],
+                "summary": "List transactions with pagination and filters",
+                "operationId": "listTransactions",
+                "parameters": [
+                    {
+                        "name": "period",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "startDate",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        }
+                    },
+                    {
+                        "name": "endDate",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        }
+                    },
+                    {
+                        "name": "category",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    {
+                        "name": "account",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    {
+                        "name": "search",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32",
+                            "default": 20
+                        }
+                    },
+                    {
+                        "name": "offset",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32",
+                            "default": 0
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TransactionListResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "transaction-resource"
+                ],
+                "summary": "Create a transaction",
+                "operationId": "createTransaction",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CreateTransactionRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Transaction created",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TransactionResponse"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Validation error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TransactionResponse"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Account or category not found",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TransactionResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/transactions/import": {
+            "post": {
+                "tags": [
+                    "transaction-resource"
+                ],
+                "summary": "Batch import transactions with idempotency via external_id",
+                "operationId": "importTransactions",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ImportTransactionsRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ImportResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/transactions/bulk-delete": {
+            "post": {
+                "tags": [
+                    "transaction-resource"
+                ],
+                "summary": "Bulk soft delete transactions",
+                "operationId": "bulkDeleteTransactions",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/BulkDeleteRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "204": {
+                        "description": "No Content"
+                    }
+                }
+            }
+        },
+        "/api/v1/recurring-charges": {
+            "get": {
+                "tags": [
+                    "recurring-charge-resource"
+                ],
+                "summary": "List recurring charges with aggregations and timeline",
+                "operationId": "listRecurringCharges",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/RecurringChargeListResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "recurring-charge-resource"
+                ],
+                "summary": "Create a recurring charge",
+                "operationId": "createRecurringCharge",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CreateRecurringChargeRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Created",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/RecurringChargeResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/profile/reset": {
+            "post": {
+                "tags": [
+                    "profile-resource"
+                ],
+                "summary": "Reset all user data",
+                "operationId": "resetData",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ResetDataRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Data reset",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/MessageResponse"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Invalid password",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/MessageResponse"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Authentication required",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/MessageResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/liabilities": {
+            "get": {
+                "tags": [
+                    "liability-resource"
+                ],
+                "summary": "List liabilities with totals",
+                "operationId": "listLiabilities",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/LiabilityListResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "liability-resource"
+                ],
+                "summary": "Create a liability",
+                "operationId": "createLiability",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CreateLiabilityRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Liability created",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/LiabilityResponse"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Validation error or inconsistent amounts",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/LiabilityResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/investments": {
+            "get": {
+                "tags": [
+                    "investment-resource"
+                ],
+                "summary": "List investments with totals and type breakdown",
+                "operationId": "listInvestments",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/InvestmentListResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "investment-resource"
+                ],
+                "summary": "Create an investment",
+                "operationId": "createInvestment",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CreateInvestmentRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Created",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/InvestmentResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/categories": {
+            "get": {
+                "tags": [
+                    "category-resource"
+                ],
+                "summary": "List categories (system + user)",
+                "operationId": "listCategories",
+                "parameters": [
+                    {
+                        "name": "type",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/CategoryResponse"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "category-resource"
+                ],
+                "summary": "Create a user category",
+                "operationId": "createCategory",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CreateCategoryRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Category created",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CategoryResponse"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Validation error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CategoryResponse"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "Category name already exists",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CategoryResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/bank/webhook": {
+            "post": {
+                "tags": [
+                    "bank-resource"
+                ],
+                "summary": "Bridge webhook endpoint. Raw JSON body for HMAC signature verification.",
+                "operationId": "receiveWebhook",
+                "parameters": [
+                    {
+                        "name": "X-Bridge-Signature",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                },
+                "security": []
+            }
+        },
+        "/api/v1/bank/sync": {
+            "post": {
+                "tags": [
+                    "bank-resource"
+                ],
+                "summary": "Sync accounts and transactions from bank provider",
+                "operationId": "syncBank",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SyncResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/bank/connect": {
+            "post": {
+                "tags": [
+                    "bank-resource"
+                ],
+                "summary": "Initiate bank connection",
+                "operationId": "connectBank",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ConnectRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConnectResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/auth/register": {
+            "post": {
+                "tags": [
+                    "auth-resource"
+                ],
+                "summary": "Register a new user",
+                "operationId": "register",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RegisterRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "User created",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/MessageResponse"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Validation error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/MessageResponse"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "Email already exists",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/MessageResponse"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": []
+            }
+        },
+        "/api/v1/auth/refresh": {
+            "post": {
+                "tags": [
+                    "auth-resource"
+                ],
+                "summary": "Refresh access token",
+                "operationId": "refreshTokens",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RefreshRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Tokens refreshed",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TokenResponse"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Invalid or expired refresh token",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TokenResponse"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": []
+            }
+        },
+        "/api/v1/auth/logout": {
+            "post": {
+                "tags": [
+                    "auth-resource"
+                ],
+                "summary": "Revoke refresh token",
+                "operationId": "logout",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RefreshRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "204": {
+                        "description": "No Content"
+                    }
+                },
+                "security": []
+            }
+        },
+        "/api/v1/auth/login": {
+            "post": {
+                "tags": [
+                    "auth-resource"
+                ],
+                "summary": "Authenticate and get tokens",
+                "operationId": "login",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LoginRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Login successful",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TokenResponse"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Invalid credentials",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TokenResponse"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": []
+            }
+        },
+        "/api/v1/accounts": {
+            "get": {
+                "tags": [
+                    "account-resource"
+                ],
+                "summary": "List all user accounts",
+                "operationId": "listAccounts",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/AccountResponse"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "account-resource"
+                ],
+                "summary": "Create a manual account",
+                "operationId": "createAccount",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CreateAccountRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Account created",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AccountResponse"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Validation error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AccountResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/recurring-charges/{id}/toggle": {
+            "patch": {
+                "tags": [
+                    "recurring-charge-resource"
+                ],
+                "summary": "Toggle recurring charge active/inactive",
+                "operationId": "toggleRecurringCharge",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/RecurringChargeResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/me": {
+            "get": {
+                "tags": [
+                    "profile-resource"
+                ],
+                "summary": "Get current user summary",
+                "operationId": "getCurrentUser",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/MeResponse"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Authentication required",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/MeResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/dashboard": {
+            "get": {
+                "tags": [
+                    "dashboard-resource"
+                ],
+                "summary": "Get full dashboard overview",
+                "operationId": "getDashboard",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/DashboardResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/budget": {
+            "get": {
+                "tags": [
+                    "budget-resource"
+                ],
+                "summary": "Get monthly budget overview (defaults to current month)",
+                "operationId": "getBudget",
+                "parameters": [
+                    {
+                        "name": "month",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32"
+                        }
+                    },
+                    {
+                        "name": "year",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/BudgetResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "UpdateTransactionRequest": {
+                "type": "object",
+                "properties": {
+                    "categorieId": {
+                        "type": "string",
+                        "format": "uuid"
+                    }
+                }
+            },
+            "TransactionResponse": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "description": {
+                        "type": "string"
+                    },
+                    "montant": {
+                        "type": "number"
+                    },
+                    "dateTransaction": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "categorieId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "categorieNom": {
+                        "type": "string"
+                    },
+                    "categorieIcone": {
+                        "type": "string"
+                    },
+                    "compteId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "compteNom": {
+                        "type": "string"
+                    },
+                    "type": {
+                        "type": "string"
+                    },
+                    "contrepartie": {
+                        "type": "string"
+                    },
+                    "estPending": {
+                        "type": "boolean"
+                    },
+                    "estRecurrent": {
+                        "type": "boolean"
+                    },
+                    "notes": {
+                        "type": "string"
+                    }
+                }
+            },
+            "UpdateRecurringChargeRequest": {
+                "type": "object",
+                "properties": {
+                    "nom": {
+                        "type": "string"
+                    },
+                    "description": {
+                        "type": "string"
+                    },
+                    "montant": {
+                        "type": "number",
+                        "minimum": 0.01
+                    },
+                    "frequence": {
+                        "type": "string"
+                    },
+                    "jourDuMois": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "moisDeLAnnee": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "categorieId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "compteId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "notes": {
+                        "type": "string"
+                    }
+                }
+            },
+            "RecurringChargeResponse": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "nom": {
+                        "type": "string"
+                    },
+                    "description": {
+                        "type": "string"
+                    },
+                    "montant": {
+                        "type": "number"
+                    },
+                    "frequence": {
+                        "type": "string"
+                    },
+                    "jourDuMois": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "moisDeLAnnee": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "categorieId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "compteId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "actif": {
+                        "type": "boolean"
+                    },
+                    "prochainPrelevement": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "coutMensuel": {
+                        "type": "number"
+                    },
+                    "coutAnnuel": {
+                        "type": "number"
+                    },
+                    "notes": {
+                        "type": "string"
+                    }
+                }
+            },
+            "UpdateProfileRequest": {
+                "type": "object",
+                "properties": {
+                    "prenom": {
+                        "type": "string"
+                    },
+                    "nom": {
+                        "type": "string"
+                    },
+                    "revenusMensuels": {
+                        "type": "number",
+                        "minimum": 0
+                    },
+                    "objectifEpargne": {
+                        "type": "number",
+                        "minimum": 0
+                    },
+                    "modeGestion": {
+                        "type": "string"
+                    }
+                }
+            },
+            "ProfileResponse": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "email": {
+                        "type": "string"
+                    },
+                    "prenom": {
+                        "type": "string"
+                    },
+                    "nom": {
+                        "type": "string"
+                    },
+                    "revenusMensuels": {
+                        "type": "number"
+                    },
+                    "objectifEpargne": {
+                        "type": "number"
+                    },
+                    "modeGestion": {
+                        "type": "string"
+                    },
+                    "onboardingCompleted": {
+                        "type": "boolean"
+                    }
+                }
+            },
+            "UpdateLiabilityRequest": {
+                "type": "object",
+                "properties": {
+                    "nom": {
+                        "type": "string"
+                    },
+                    "type": {
+                        "type": "string"
+                    },
+                    "preteur": {
+                        "type": "string"
+                    },
+                    "capitalInitial": {
+                        "type": "number",
+                        "minimum": 0.01
+                    },
+                    "capitalRestant": {
+                        "type": "number",
+                        "minimum": 0
+                    },
+                    "tauxInteret": {
+                        "type": "number"
+                    },
+                    "mensualite": {
+                        "type": "number",
+                        "minimum": 0
+                    },
+                    "jourPrelevement": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "notes": {
+                        "type": "string"
+                    }
+                }
+            },
+            "LiabilityResponse": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "nom": {
+                        "type": "string"
+                    },
+                    "type": {
+                        "type": "string"
+                    },
+                    "preteur": {
+                        "type": "string"
+                    },
+                    "capitalInitial": {
+                        "type": "number"
+                    },
+                    "capitalRestant": {
+                        "type": "number"
+                    },
+                    "tauxInteret": {
+                        "type": "number"
+                    },
+                    "mensualite": {
+                        "type": "number"
+                    },
+                    "dateDebut": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "dateFin": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "jourPrelevement": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "prochainPrelevement": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "notes": {
+                        "type": "string"
+                    }
+                }
+            },
+            "UpdateInvestmentRequest": {
+                "type": "object",
+                "properties": {
+                    "nom": {
+                        "type": "string"
+                    },
+                    "ticker": {
+                        "type": "string"
+                    },
+                    "type": {
+                        "type": "string"
+                    },
+                    "plateforme": {
+                        "type": "string"
+                    },
+                    "quantite": {
+                        "type": "number"
+                    },
+                    "prixAchatUnitaire": {
+                        "type": "number",
+                        "minimum": 0
+                    },
+                    "montantAchat": {
+                        "type": "number",
+                        "minimum": 0
+                    },
+                    "prixActuel": {
+                        "type": "number",
+                        "minimum": 0
+                    },
+                    "notes": {
+                        "type": "string"
+                    }
+                }
+            },
+            "InvestmentResponse": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "nom": {
+                        "type": "string"
+                    },
+                    "ticker": {
+                        "type": "string"
+                    },
+                    "type": {
+                        "type": "string"
+                    },
+                    "plateforme": {
+                        "type": "string"
+                    },
+                    "quantite": {
+                        "type": "number"
+                    },
+                    "prixAchatUnitaire": {
+                        "type": "number"
+                    },
+                    "valeurActuelle": {
+                        "type": "number"
+                    },
+                    "valeurAchat": {
+                        "type": "number"
+                    },
+                    "plusValue": {
+                        "type": "number"
+                    },
+                    "plusValuePercent": {
+                        "type": "number"
+                    },
+                    "dateAchat": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "notes": {
+                        "type": "string"
+                    }
+                }
+            },
+            "UpdateCategoryRequest": {
+                "type": "object",
+                "properties": {
+                    "nom": {
+                        "type": "string"
+                    },
+                    "icone": {
+                        "type": "string"
+                    },
+                    "couleur": {
+                        "type": "string"
+                    },
+                    "budgetMensuel": {
+                        "type": "number",
+                        "minimum": 0
+                    }
+                }
+            },
+            "CategoryResponse": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "nom": {
+                        "type": "string"
+                    },
+                    "icone": {
+                        "type": "string"
+                    },
+                    "couleur": {
+                        "type": "string"
+                    },
+                    "type": {
+                        "type": "string"
+                    },
+                    "budgetMensuel": {
+                        "type": "number"
+                    }
+                }
+            },
+            "UpdateAccountRequest": {
+                "type": "object",
+                "properties": {
+                    "nom": {
+                        "type": "string"
+                    },
+                    "banque": {
+                        "type": "string"
+                    },
+                    "type": {
+                        "type": "string"
+                    },
+                    "solde": {
+                        "type": "number",
+                        "minimum": 0
+                    }
+                }
+            },
+            "AccountResponse": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "nom": {
+                        "type": "string"
+                    },
+                    "banque": {
+                        "type": "string"
+                    },
+                    "type": {
+                        "type": "string"
+                    },
+                    "solde": {
+                        "type": "number"
+                    },
+                    "iban": {
+                        "type": "string"
+                    }
+                }
+            },
+            "CreateTransactionRequest": {
+                "type": "object",
+                "properties": {
+                    "montant": {
+                        "type": "number"
+                    },
+                    "compteId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "description": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "type": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "dateTransaction": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "categorieId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "contrepartie": {
+                        "type": "string"
+                    },
+                    "notes": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "compteId",
+                    "dateTransaction",
+                    "description",
+                    "montant",
+                    "type"
+                ]
+            },
+            "ImportTransaction": {
+                "type": "object",
+                "properties": {
+                    "externalId": {
+                        "type": "string"
+                    },
+                    "montant": {
+                        "type": "number"
+                    },
+                    "dateTransaction": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "description": {
+                        "type": "string"
+                    },
+                    "type": {
+                        "type": "string"
+                    },
+                    "categorieId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "contrepartie": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "dateTransaction",
+                    "description",
+                    "montant",
+                    "type"
+                ]
+            },
+            "ImportTransactionsRequest": {
+                "type": "object",
+                "properties": {
+                    "compteId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "transactions": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/ImportTransaction"
+                        },
+                        "minItems": 1
+                    }
+                },
+                "required": [
+                    "compteId",
+                    "transactions"
+                ]
+            },
+            "ImportResponse": {
+                "type": "object",
+                "properties": {
+                    "imported": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "skipped": {
+                        "type": "integer",
+                        "format": "int32"
+                    }
+                }
+            },
+            "BulkDeleteRequest": {
+                "type": "object",
+                "properties": {
+                    "ids": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "minItems": 1
+                    }
+                },
+                "required": [
+                    "ids"
+                ]
+            },
+            "CreateRecurringChargeRequest": {
+                "type": "object",
+                "properties": {
+                    "nom": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "description": {
+                        "type": "string"
+                    },
+                    "montant": {
+                        "type": "number",
+                        "minimum": 0.01
+                    },
+                    "frequence": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "jourDuMois": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "moisDeLAnnee": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "categorieId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "compteId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "dateDebut": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "dateFin": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "notes": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "frequence",
+                    "montant",
+                    "nom"
+                ]
+            },
+            "ResetDataRequest": {
+                "type": "object",
+                "properties": {
+                    "password": {
+                        "type": "string",
+                        "minLength": 1
+                    }
+                },
+                "required": [
+                    "password"
+                ]
+            },
+            "MessageResponse": {
+                "type": "object",
+                "properties": {
+                    "message": {
+                        "type": "string"
+                    }
+                }
+            },
+            "CreateLiabilityRequest": {
+                "type": "object",
+                "properties": {
+                    "nom": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "type": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "preteur": {
+                        "type": "string"
+                    },
+                    "capitalInitial": {
+                        "type": "number",
+                        "minimum": 0.01
+                    },
+                    "capitalRestant": {
+                        "type": "number",
+                        "minimum": 0
+                    },
+                    "tauxInteret": {
+                        "type": "number"
+                    },
+                    "mensualite": {
+                        "type": "number",
+                        "minimum": 0
+                    },
+                    "dateDebut": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "dateFin": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "jourPrelevement": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "notes": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "capitalInitial",
+                    "capitalRestant",
+                    "nom",
+                    "type"
+                ]
+            },
+            "CreateInvestmentRequest": {
+                "type": "object",
+                "properties": {
+                    "nom": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "ticker": {
+                        "type": "string"
+                    },
+                    "type": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "plateforme": {
+                        "type": "string"
+                    },
+                    "quantite": {
+                        "type": "number"
+                    },
+                    "prixAchatUnitaire": {
+                        "type": "number",
+                        "minimum": 0
+                    },
+                    "montantAchat": {
+                        "type": "number",
+                        "minimum": 0
+                    },
+                    "prixActuel": {
+                        "type": "number",
+                        "minimum": 0
+                    },
+                    "dateAchat": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "notes": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "nom",
+                    "prixActuel",
+                    "type"
+                ]
+            },
+            "CreateCategoryRequest": {
+                "type": "object",
+                "properties": {
+                    "nom": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "icone": {
+                        "type": "string"
+                    },
+                    "couleur": {
+                        "type": "string"
+                    },
+                    "type": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "budgetMensuel": {
+                        "type": "number",
+                        "minimum": 0
+                    }
+                },
+                "required": [
+                    "nom",
+                    "type"
+                ]
+            },
+            "SyncResponse": {
+                "type": "object",
+                "properties": {
+                    "accountsSynced": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "transactionsImported": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "provider": {
+                        "type": "string"
+                    }
+                }
+            },
+            "ConnectRequest": {
+                "type": "object",
+                "properties": {
+                    "callbackUrl": {
+                        "type": "string"
+                    }
+                }
+            },
+            "ConnectResponse": {
+                "type": "object",
+                "properties": {
+                    "connectUrl": {
+                        "type": "string"
+                    },
+                    "connectionId": {
+                        "type": "string",
+                        "format": "uuid"
+                    }
+                }
+            },
+            "RegisterRequest": {
+                "type": "object",
+                "properties": {
+                    "email": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "password": {
+                        "type": "string",
+                        "maxLength": 2147483647,
+                        "minLength": 8
+                    },
+                    "prenom": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "nom": {
+                        "type": "string",
+                        "minLength": 1
+                    }
+                },
+                "required": [
+                    "email",
+                    "nom",
+                    "password",
+                    "prenom"
+                ]
+            },
+            "RefreshRequest": {
+                "type": "object",
+                "properties": {
+                    "refreshToken": {
+                        "type": "string",
+                        "minLength": 1
+                    }
+                },
+                "required": [
+                    "refreshToken"
+                ]
+            },
+            "MeResponse": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "email": {
+                        "type": "string"
+                    },
+                    "prenom": {
+                        "type": "string"
+                    },
+                    "nom": {
+                        "type": "string"
+                    },
+                    "onboardingCompleted": {
+                        "type": "boolean"
+                    }
+                }
+            },
+            "TokenResponse": {
+                "type": "object",
+                "properties": {
+                    "user": {
+                        "$ref": "#/components/schemas/MeResponse"
+                    },
+                    "accessToken": {
+                        "type": "string"
+                    },
+                    "refreshToken": {
+                        "type": "string"
+                    }
+                }
+            },
+            "LoginRequest": {
+                "type": "object",
+                "properties": {
+                    "email": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "password": {
+                        "type": "string",
+                        "minLength": 1
+                    }
+                },
+                "required": [
+                    "email",
+                    "password"
+                ]
+            },
+            "CreateAccountRequest": {
+                "type": "object",
+                "properties": {
+                    "nom": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "banque": {
+                        "type": "string"
+                    },
+                    "type": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "solde": {
+                        "type": "number",
+                        "minimum": 0
+                    }
+                },
+                "required": [
+                    "nom",
+                    "solde",
+                    "type"
+                ]
+            },
+            "TransactionListResponse": {
+                "type": "object",
+                "properties": {
+                    "transactions": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/TransactionResponse"
+                        }
+                    },
+                    "total": {
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    "limit": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "offset": {
+                        "type": "integer",
+                        "format": "int32"
+                    }
+                }
+            },
+            "CategoryBreakdown": {
+                "type": "object",
+                "properties": {
+                    "categorieId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "categorieNom": {
+                        "type": "string"
+                    },
+                    "coutMensuel": {
+                        "type": "number"
+                    }
+                }
+            },
+            "RecurringChargeListResponse": {
+                "type": "object",
+                "properties": {
+                    "chargesFixes": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/RecurringChargeResponse"
+                        }
+                    },
+                    "timeline": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/TimelineEntry"
+                        }
+                    },
+                    "repartitionCategories": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/CategoryBreakdown"
+                        }
+                    },
+                    "totaux": {
+                        "$ref": "#/components/schemas/Totals"
+                    }
+                }
+            },
+            "TimelineEntry": {
+                "type": "object",
+                "properties": {
+                    "date": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "nom": {
+                        "type": "string"
+                    },
+                    "montant": {
+                        "type": "number"
+                    }
+                }
+            },
+            "Totals": {
+                "type": "object",
+                "properties": {
+                    "totalMensuel": {
+                        "type": "number"
+                    },
+                    "totalAnnuel": {
+                        "type": "number"
+                    }
+                }
+            },
+            "LiabilityListResponse": {
+                "type": "object",
+                "properties": {
+                    "dettes": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/LiabilityResponse"
+                        }
+                    },
+                    "totaux": {
+                        "$ref": "#/components/schemas/Totals"
+                    }
+                }
+            },
+            "InvestmentListResponse": {
+                "type": "object",
+                "properties": {
+                    "investissements": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/InvestmentResponse"
+                        }
+                    },
+                    "totaux": {
+                        "$ref": "#/components/schemas/Totals"
+                    },
+                    "repartitionParType": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/TypeBreakdown"
+                        }
+                    }
+                }
+            },
+            "TypeBreakdown": {
+                "type": "object",
+                "properties": {
+                    "type": {
+                        "type": "string"
+                    },
+                    "valeur": {
+                        "type": "number"
+                    },
+                    "pourcentage": {
+                        "type": "number"
+                    }
+                }
+            },
+            "AccountSummary": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "nom": {
+                        "type": "string"
+                    },
+                    "banque": {
+                        "type": "string"
+                    },
+                    "type": {
+                        "type": "string"
+                    },
+                    "solde": {
+                        "type": "number"
+                    }
+                }
+            },
+            "CategorySummary": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "nom": {
+                        "type": "string"
+                    },
+                    "icone": {
+                        "type": "string"
+                    },
+                    "couleur": {
+                        "type": "string"
+                    },
+                    "type": {
+                        "type": "string"
+                    }
+                }
+            },
+            "ChargeFixeSummary": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "nom": {
+                        "type": "string"
+                    },
+                    "montant": {
+                        "type": "number"
+                    },
+                    "frequence": {
+                        "type": "string"
+                    },
+                    "prochainPrelevement": {
+                        "type": "string",
+                        "format": "date"
+                    }
+                }
+            },
+            "DashboardResponse": {
+                "type": "object",
+                "properties": {
+                    "profile": {
+                        "$ref": "#/components/schemas/ProfileSummary"
+                    },
+                    "comptes": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/AccountSummary"
+                        }
+                    },
+                    "categories": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/CategorySummary"
+                        }
+                    },
+                    "chargesFixes": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/ChargeFixeSummary"
+                        }
+                    },
+                    "transactions": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/TransactionSummary"
+                        }
+                    },
+                    "patrimoine": {
+                        "$ref": "#/components/schemas/PatrimoineSummary"
+                    }
+                }
+            },
+            "PatrimoineSummary": {
+                "type": "object",
+                "properties": {
+                    "totalActifs": {
+                        "type": "number"
+                    },
+                    "totalDettes": {
+                        "type": "number"
+                    },
+                    "valeurNette": {
+                        "type": "number"
+                    }
+                }
+            },
+            "ProfileSummary": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "prenom": {
+                        "type": "string"
+                    },
+                    "nom": {
+                        "type": "string"
+                    },
+                    "revenusMensuels": {
+                        "type": "number"
+                    }
+                }
+            },
+            "TransactionSummary": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "description": {
+                        "type": "string"
+                    },
+                    "montant": {
+                        "type": "number"
+                    },
+                    "date": {
+                        "type": "string",
+                        "format": "date"
+                    }
+                }
+            },
+            "BudgetResponse": {
+                "type": "object",
+                "properties": {
+                    "profile": {
+                        "$ref": "#/components/schemas/ProfileSummary"
+                    },
+                    "revenusMois": {
+                        "type": "number"
+                    },
+                    "enveloppes": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/Enveloppe"
+                        }
+                    },
+                    "chargesFixes": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/ChargeFix"
+                        }
+                    },
+                    "transactions": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/TransactionSummary"
+                        }
+                    },
+                    "totalChargesFixes": {
+                        "type": "number"
+                    }
+                }
+            },
+            "ChargeFix": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "nom": {
+                        "type": "string"
+                    },
+                    "montant": {
+                        "type": "number"
+                    },
+                    "frequence": {
+                        "type": "string"
+                    },
+                    "estPreleve": {
+                        "type": "boolean"
+                    }
+                }
+            },
+            "Enveloppe": {
+                "type": "object",
+                "properties": {
+                    "categorieId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "nom": {
+                        "type": "string"
+                    },
+                    "icone": {
+                        "type": "string"
+                    },
+                    "couleur": {
+                        "type": "string"
+                    },
+                    "budget": {
+                        "type": "number"
+                    }
+                }
+            }
+        },
+        "securitySchemes": {
+            "bearerAuth": {
+                "type": "http",
+                "description": "JWT access token obtained via /api/v1/auth/login",
+                "scheme": "bearer",
+                "bearerFormat": "JWT"
+            }
+        }
+    }
+}

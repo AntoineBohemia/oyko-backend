@@ -1,0 +1,9 @@
+spring:
+  jpa:
+    show-sql: false
+
+oyko:
+  jwt:
+    secret: test-secret-key-that-is-at-least-64-characters-long-for-hmac-sha256-signing-algorithm
+    access-token-validity-minutes: 15
+    refresh-token-validity-days: 7
